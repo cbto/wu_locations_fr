@@ -1,0 +1,15 @@
+sec-ch-ua-platform: "macOS"
+wucountrycode: FR
+referer: https://www.westernunion.com/global-services/find-locations?WUCountry=fr&WULanguage=fr
+accept-language: fr-FR
+x-wu-operationname: locations
+sec-ch-ua: "Brave";v="159", "Not/A)Brand";v="8", "Chromium";v="159"
+wulanguagecode: fr
+canary: false
+x-wu-accesscode: RtYV3XDz9EA
+sec-ch-ua-mobile: ?0
+user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+content-type: application/json
+version: V2
+isrrenabled: false
+platform: nextgen

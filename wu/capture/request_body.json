@@ -1,0 +1,1 @@
+{"query":"query  locations( $req:LocationInput, ) { locations(input: $req) }","variables":{"req":{"longitude":"2.213749","latitude":"46.227638","brand":"wu","openNow":"","services":[],"sortOrder":"Distance","pageNumber":"1"}}}
