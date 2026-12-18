@@ -17,7 +17,7 @@ _spec = importlib.util.spec_from_file_location(
 rw = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(rw)
 
-CENTERS = dict(rw.CENTERS)
+CENTERS = {label: (lat, lon) for label, lat, lon in rw.CENTERS}
 CSV_OUT = rw.CSV_OUT
 COMMUNES = "/workspace/communes-francaises.csv"
 
