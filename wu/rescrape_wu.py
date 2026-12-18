@@ -195,7 +195,6 @@ class Runner:
 # ---------------------------------------------------------------------- run
 
 def cmd_run():
-    random.seed()
     runner = Runner()
     sw.log(f"resume: {len(runner.done)} page(s) already on disk")
     fetched_items = 0

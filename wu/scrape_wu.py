@@ -24,7 +24,7 @@ import sys
 import time
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 try:
     import websocket  # websocket-client
@@ -61,7 +61,7 @@ def log(msg):
 
 
 def now_iso():
-    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+    return datetime.now(UTC).isoformat(timespec="seconds")
 
 
 # ---------------------------------------------------------------- CDP client
@@ -75,7 +75,7 @@ class CDP:
     def close(self):
         try:
             self.ws.close()
-        except Exception:  # noqa: BLE001
+        except Exception:  # noqa: BLE001, S110
             pass
 
     def call(self, method, params=None, timeout=60):

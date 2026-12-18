@@ -2,16 +2,14 @@
 """Verify the v2 re-scrape: per-center radius sanity, dedup stats,
 department coverage vs communes-francaises.csv, country breakdown."""
 import csv
+import importlib.util
 import json
 import math
 import os
 import re
-import sys
 from collections import Counter
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, BASE)
-import importlib.util
 _spec = importlib.util.spec_from_file_location(
     "rw", os.path.join(BASE, "rescrape_wu.py"))
 rw = importlib.util.module_from_spec(_spec)
@@ -19,7 +17,7 @@ _spec.loader.exec_module(rw)
 
 CENTERS = {label: (lat, lon) for label, lat, lon in rw.CENTERS}
 CSV_OUT = rw.CSV_OUT
-COMMUNES = "/workspace/communes-francaises.csv"
+COMMUNES = os.path.join(os.path.dirname(BASE), "communes-francaises.csv")
 
 
 def haversine(lat1, lon1, lat2, lon2):
@@ -54,7 +52,7 @@ def main():
     print(f"progress_v2: {len(recs)} ok page records")
     per_center = Counter(k.split(":")[0] for k in recs)
     worst = {}
-    for key, rec in recs.items():
+    for rec in recs.values():
         center = rec["center"]
         clat, clon = CENTERS[center]
         for item in rec.get("items", []):
